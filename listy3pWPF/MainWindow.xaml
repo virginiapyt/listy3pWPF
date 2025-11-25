@@ -1,0 +1,51 @@
+﻿<Window x:Class="listy3pWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:listy3pWPF"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <StackPanel>
+        <ItemsControl x:Name="listaowocow"/>
+        
+        <ItemsControl x:Name="listaproduktow">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Aqua"
+                            BorderThickness="2"
+                            Margin="5">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Nazwa}"></TextBlock>
+                            <TextBlock Text="{Binding Cena, StringFormat='Cena: {0} zł'}"></TextBlock>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate> 
+            
+            
+        </ItemsControl>
+
+        <ItemsControl x:Name="listakolorow">
+            <!--szablon elementu-->
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black"
+                            BorderThickness="1"
+                            Background="{Binding}"
+                            Margin="10" Padding="5">
+                        <TextBlock Text="{Binding}"/>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+            <!--szablon układu-->
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+        
+        
+    </StackPanel>
+</Window>
